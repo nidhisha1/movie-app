@@ -1,0 +1,442 @@
+/* Agent Console default theme. Headless hooks work without this file. */
+
+.acx {
+  --acx-bg: #ffffff;
+  --acx-surface: #f6f7f9;
+  --acx-border: #d9dde3;
+  --acx-text: #1a1f27;
+  --acx-text-muted: #5b6472;
+  --acx-accent: #2456d6;
+  --acx-ok: #1a7f4b;
+  --acx-warn: #9a6a00;
+  --acx-danger: #b3261e;
+  --acx-ok-bg: #e2f4ea;
+  --acx-warn-bg: #fdf2d7;
+  --acx-danger-bg: #fbe4e2;
+  --acx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color: var(--acx-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  .acx {
+    --acx-bg: #14181f;
+    --acx-surface: #1d232d;
+    --acx-border: #333c49;
+    --acx-text: #e8ebf0;
+    --acx-text-muted: #9aa4b2;
+    --acx-accent: #7da2ff;
+    --acx-ok: #55c98a;
+    --acx-warn: #e5b95c;
+    --acx-danger: #f1867f;
+    --acx-ok-bg: #16321f;
+    --acx-warn-bg: #33290f;
+    --acx-danger-bg: #3a1a17;
+  }
+}
+
+[data-theme='light'] .acx,
+.acx[data-theme='light'] {
+  --acx-bg: #ffffff;
+  --acx-surface: #f6f7f9;
+  --acx-border: #d9dde3;
+  --acx-text: #1a1f27;
+  --acx-text-muted: #5b6472;
+  --acx-accent: #2456d6;
+  --acx-ok: #1a7f4b;
+  --acx-warn: #9a6a00;
+  --acx-danger: #b3261e;
+  --acx-ok-bg: #e2f4ea;
+  --acx-warn-bg: #fdf2d7;
+  --acx-danger-bg: #fbe4e2;
+}
+
+[data-theme='dark'] .acx,
+.acx[data-theme='dark'] {
+  --acx-bg: #14181f;
+  --acx-surface: #1d232d;
+  --acx-border: #333c49;
+  --acx-text: #e8ebf0;
+  --acx-text-muted: #9aa4b2;
+  --acx-accent: #7da2ff;
+  --acx-ok: #55c98a;
+  --acx-warn: #e5b95c;
+  --acx-danger: #f1867f;
+  --acx-ok-bg: #16321f;
+  --acx-warn-bg: #33290f;
+  --acx-danger-bg: #3a1a17;
+}
+
+.acx-panel {
+  background: var(--acx-bg);
+  border: 1px solid var(--acx-border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.acx-panel > h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.acx-muted {
+  color: var(--acx-text-muted);
+}
+
+/* Risk badge */
+.acx-badge {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.acx-risk-low {
+  background: var(--acx-ok-bg);
+  color: var(--acx-ok);
+}
+
+.acx-risk-medium {
+  background: var(--acx-warn-bg);
+  color: var(--acx-warn);
+}
+
+.acx-risk-high {
+  background: var(--acx-danger-bg);
+  color: var(--acx-danger);
+}
+
+/* Run status pill */
+.acx-status {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--acx-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--acx-surface);
+}
+
+.acx-status-running {
+  color: var(--acx-accent);
+}
+
+.acx-status-awaiting_approval {
+  color: var(--acx-warn);
+  background: var(--acx-warn-bg);
+}
+
+.acx-status-completed {
+  color: var(--acx-ok);
+  background: var(--acx-ok-bg);
+}
+
+.acx-status-failed,
+.acx-status-aborted {
+  color: var(--acx-danger);
+  background: var(--acx-danger-bg);
+}
+
+/* Timeline */
+.acx-timeline-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.acx-timeline-header strong {
+  font-size: 1rem;
+}
+
+.acx-timeline-goal {
+  margin: 0 0 0.75rem;
+  color: var(--acx-text-muted);
+}
+
+.acx-timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--acx-border);
+}
+
+.acx-timeline-item {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.1rem;
+}
+
+.acx-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0.85rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acx-border);
+}
+
+.acx-timeline-item[data-kind='approval']::before {
+  background: var(--acx-warn);
+}
+
+.acx-timeline-item[data-kind='lifecycle']::before {
+  background: var(--acx-accent);
+}
+
+.acx-timeline-time {
+  font-family: var(--acx-mono);
+  font-size: 0.72rem;
+  color: var(--acx-text-muted);
+  margin-right: 0.5rem;
+}
+
+.acx-step-title {
+  font-weight: 650;
+}
+
+.acx-message {
+  color: var(--acx-text-muted);
+  font-style: italic;
+}
+
+/* Tool call inspector */
+.acx-tool {
+  background: var(--acx-surface);
+  border: 1px solid var(--acx-border);
+  border-radius: 8px;
+  margin-top: 0.25rem;
+}
+
+.acx-tool > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.acx-tool > summary::-webkit-details-marker {
+  display: none;
+}
+
+.acx-tool-name {
+  font-family: var(--acx-mono);
+  font-weight: 650;
+}
+
+.acx-tool-status {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--acx-text-muted);
+}
+
+.acx-tool-status[data-status='succeeded'] {
+  color: var(--acx-ok);
+}
+
+.acx-tool-status[data-status='failed'] {
+  color: var(--acx-danger);
+}
+
+.acx-tool-status[data-status='pending_approval'] {
+  color: var(--acx-warn);
+}
+
+.acx-tool-body {
+  padding: 0 0.7rem 0.6rem;
+}
+
+.acx-tool-body h4 {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--acx-text-muted);
+}
+
+.acx-json {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  background: var(--acx-bg);
+  border: 1px solid var(--acx-border);
+  border-radius: 6px;
+  font-family: var(--acx-mono);
+  font-size: 0.78rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Approval inbox */
+.acx-approval-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.acx-approval-card {
+  border: 1px solid var(--acx-border);
+  border-left: 4px solid var(--acx-warn);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: var(--acx-surface);
+}
+
+.acx-approval-card[data-risk='high'] {
+  border-left-color: var(--acx-danger);
+}
+
+.acx-approval-card header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.acx-approval-card header strong {
+  font-size: 0.95rem;
+}
+
+.acx-approval-desc {
+  margin: 0.35rem 0 0.5rem;
+  color: var(--acx-text-muted);
+}
+
+.acx-approval-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+
+.acx-reason {
+  flex: 1 1 220px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--acx-border);
+  border-radius: 6px;
+  background: var(--acx-bg);
+  color: var(--acx-text);
+  font: inherit;
+}
+
+.acx-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--acx-border);
+  background: var(--acx-bg);
+  color: var(--acx-text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.acx-btn:hover {
+  border-color: var(--acx-accent);
+}
+
+.acx-btn-approve {
+  background: var(--acx-ok);
+  border-color: var(--acx-ok);
+  color: #fff;
+}
+
+.acx-btn-reject {
+  background: var(--acx-danger);
+  border-color: var(--acx-danger);
+  color: #fff;
+}
+
+.acx-approval-resolved {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--acx-border);
+}
+
+.acx-approval-resolved li {
+  margin: 0.2rem 0;
+}
+
+.acx-empty {
+  color: var(--acx-text-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+/* Audit trail */
+.acx-audit-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.acx-audit-toolbar select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--acx-border);
+  border-radius: 6px;
+  background: var(--acx-bg);
+  color: var(--acx-text);
+  font: inherit;
+}
+
+.acx-audit-toolbar .acx-spacer {
+  flex: 1;
+}
+
+.acx-table-wrap {
+  overflow-x: auto;
+}
+
+.acx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.acx-table th,
+.acx-table td {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--acx-border);
+  vertical-align: top;
+}
+
+.acx-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--acx-text-muted);
+}
+
+.acx-table td.acx-audit-time {
+  font-family: var(--acx-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--acx-text-muted);
+}
+
+.acx-actor-human {
+  color: var(--acx-accent);
+  font-weight: 650;
+}
+
+/* Policy gate */
+.acx-gate-blocked {
+  border: 1px dashed var(--acx-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: var(--acx-text-muted);
+}
