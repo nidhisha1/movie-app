@@ -1,0 +1,38 @@
+# Non-secret configuration. Secrets (API keys etc.) come from environment variables only.
+server:
+  port: 8080
+  publicBaseUrl: "http://localhost:8080"
+  frameAncestors: ["'self'"]
+  maxConcurrentSessions: 3
+
+buffer:
+  intervalMs: 45000        # flush every N ms ...
+  maxNewWords: 150         # ... or when this many new words accumulate
+  minIntervalMs: 20000     # never flush more often than this
+  minMeaningfulWords: 12   # skip updates with less real content than this
+
+llm:
+  provider: anthropic      # anthropic | bedrock
+  model: claude-sonnet-5-5 # bedrock: anthropic.claude-sonnet-5-5
+  baseUrl: null            # optional enterprise gateway (provider=anthropic)
+  awsRegion: null          # required when provider=bedrock
+  maxTokens: 8000
+  effort: medium           # low | medium | high
+  refusalFallback: true    # direct Anthropic API only
+  timeoutMs: 60000
+
+diagram:
+  promptFile: prompts/diagram-system.md
+  conventionsFile: null    # e.g. prompts/conventions.example.md
+  defaultType: "flowchart LR"
+
+retention:
+  transcriptAfterEndMs: 0
+  diagramAfterEndMs: 86400000
+
+redaction:
+  provider: noop
+
+replay:
+  defaultSpeed: 1.0
+  dir: fixtures

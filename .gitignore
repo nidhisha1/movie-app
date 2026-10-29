@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+recordings/
+*.log
+web/test-results
+web/playwright-report
