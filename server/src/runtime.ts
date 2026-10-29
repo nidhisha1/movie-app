@@ -4,7 +4,6 @@ import { DiagramEngine } from './diagram/DiagramEngine.js';
 import { loadSystemPrompt } from './diagram/promptBuilder.js';
 import { createLlmClient } from './llm/index.js';
 import type { LlmClient } from './llm/LlmClient.js';
-import { rootLogger } from './logger.js';
 import { SseHub } from './push/SseHub.js';
 import { createRedactor } from './redaction/Redactor.js';
 import { SessionManager } from './session/SessionManager.js';
@@ -47,7 +46,7 @@ export function createRuntime(config: Config, o: RuntimeOverrides = {}): Runtime
   const llm = o.llm ?? createLlmClient(config.llm);
   const sessions = new SessionManager({
     config,
-    engineFactory: () => new DiagramEngine({ llm, systemPrompt, log: rootLogger, validate: o.validate }),
+    engineFactory: (log) => new DiagramEngine({ llm, systemPrompt, log, validate: o.validate }),
     store,
     hub,
     redactor: createRedactor(config.redaction.provider),

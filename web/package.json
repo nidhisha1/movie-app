@@ -7,5 +7,20 @@
     "build": "tsc --noEmit && vite build",
     "lint": "tsc --noEmit",
     "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@panzoom/panzoom": "^4.6.2",
+    "mermaid": "^12.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
   }
 }

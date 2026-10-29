@@ -58,9 +58,11 @@ const mobileBanking = {
     ['Tom', 'Bye everyone.'],
   ],
   expected: {
-    mustContainLabels: ['mobile app', 'api gateway', 'auth', 'accounts', 'payments', 'kafka', 'fraud', 'notification', 'core banking'],
+    // Terms may list alternatives with "|" (e.g. the edge layer might be drawn as CDN, WAF or firewall).
+    mustContainLabels: ['mobile app', 'cdn|waf|firewall', 'api gateway', 'auth', 'accounts', 'payments', 'kafka', 'fraud', 'notification', 'core banking'],
     mustContainEdges: [
-      ['mobile', 'gateway'],
+      ['mobile', 'cdn|waf|firewall'],
+      ['cdn|waf|firewall', 'gateway'],
       ['gateway', 'auth'],
       ['gateway', 'accounts'],
       ['gateway', 'payments'],

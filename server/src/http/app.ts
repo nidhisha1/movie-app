@@ -38,7 +38,7 @@ function listFixtures(dir: string): string[] {
 }
 
 export async function buildApp(rt: Runtime, opts: AppOptions = {}): Promise<FastifyInstance> {
-  const app = Fastify({ loggerInstance: rootLogger.child({ component: 'http' }), disableRequestLogging: true }) as unknown as FastifyInstance;
+  const app = Fastify({ loggerInstance: rootLogger.child({ component: 'http' }) }) as unknown as FastifyInstance;
   const viewerAuth = opts.viewerAuth ?? allowAllViewers;
   const adminAuth = opts.adminAuth ?? makeAdminAuth(process.env.ADMIN_TOKEN);
   const { sessions, hub, store, config } = rt;

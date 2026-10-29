@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import type { Logger } from 'pino';
 import type { Config } from '../config.js';
 import type { DiagramEngine } from '../diagram/DiagramEngine.js';
 import { sessionLogger } from '../logger.js';
@@ -16,7 +17,7 @@ export class TooManySessionsError extends Error {}
 export interface SessionManagerDeps {
   config: Config;
   /** Builds an engine per session (so tests can inject one). */
-  engineFactory: () => DiagramEngine;
+  engineFactory: (log: Logger) => DiagramEngine;
   store: DiagramStore;
   hub: SseHub;
   redactor: Redactor;
@@ -35,16 +36,17 @@ export class SessionManager {
     const source = (this.d.sourceFactory ?? ((s) => createSource(s, { config: this.d.config, baseDir: this.d.baseDir })))(spec);
     const id = crypto.randomBytes(16).toString('base64url');
     const cfg = this.d.config;
+    const log = sessionLogger(id);
     const session = new Session({
       id,
       viewerUrl: `${cfg.server.publicBaseUrl.replace(/\/$/, '')}/s/${id}`,
       source,
-      engine: this.d.engineFactory(),
+      engine: this.d.engineFactory(log),
       store: this.d.store,
       hub: this.d.hub,
       redactor: this.d.redactor,
       notifier: this.d.notifier,
-      log: sessionLogger(id),
+      log,
       bufferOptions: cfg.buffer,
       retention: cfg.retention,
       onFinished: (sid) => this.sessions.delete(sid),

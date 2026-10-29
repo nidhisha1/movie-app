@@ -265,6 +265,7 @@
   "expected": {
     "mustContainLabels": [
       "mobile app",
+      "cdn|waf|firewall",
       "api gateway",
       "auth",
       "accounts",
@@ -277,6 +278,10 @@
     "mustContainEdges": [
       [
         "mobile",
+        "cdn|waf|firewall"
+      ],
+      [
+        "cdn|waf|firewall",
         "gateway"
       ],
       [

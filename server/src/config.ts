@@ -65,7 +65,11 @@ type Env = Record<string, string | undefined>;
 const ENV_MAP: Record<string, [string[], (v: string) => unknown]> = {
   PORT: [['server', 'port'], Number],
   PUBLIC_BASE_URL: [['server', 'publicBaseUrl'], String],
+  MAX_CONCURRENT_SESSIONS: [['server', 'maxConcurrentSessions'], Number],
   BUFFER_INTERVAL_MS: [['buffer', 'intervalMs'], Number],
+  BUFFER_MIN_INTERVAL_MS: [['buffer', 'minIntervalMs'], Number],
+  BUFFER_MAX_NEW_WORDS: [['buffer', 'maxNewWords'], Number],
+  BUFFER_MIN_MEANINGFUL_WORDS: [['buffer', 'minMeaningfulWords'], Number],
   LLM_PROVIDER: [['llm', 'provider'], String],
   LLM_MODEL: [['llm', 'model'], String],
   LLM_BASE_URL: [['llm', 'baseUrl'], String],

@@ -29,20 +29,39 @@ export class FakeLlmClient implements LlmClient {
   }
 }
 
-/** Deterministic fake used by the dev server/e2e when llm.provider=fake: grows a small diagram each call. */
+/**
+ * Deterministic, stateless fake used by the dev server/e2e when llm.provider=fake.
+ * Progress is derived from the diagram in the request, so concurrent sessions don't interfere:
+ * each call adds one more edge, then keeps adding extra services so long replays keep producing versions.
+ */
 export class DemoLlmClient implements LlmClient {
-  private n = 0;
   async generate(req: LlmRequest): Promise<LlmResult> {
-    this.n += 1;
-    const nodes = ['mobile["Mobile App"]', 'gw["API Gateway"]', 'auth["Auth Service"]', 'accounts["Accounts Service"]', 'payments["Payments Service"]', 'kafka[("Kafka")]', 'fraud["Fraud Service"]'];
-    const edges = ['mobile -->|HTTPS| gw', 'gw --> auth', 'gw --> accounts', 'gw --> payments', 'payments -->|events| kafka', 'kafka --> fraud'];
-    const k = Math.min(this.n + 1, edges.length);
-    const lines = ['flowchart LR', ...nodes.slice(0, Math.min(k + 1, nodes.length)).map((x) => `  ${x}`), ...edges.slice(0, k).map((x) => `  ${x}`)];
-    return okResult({
-      mermaid: lines.join('\n'),
-      changeNote: `Demo update ${this.n}: added ${edges[k - 1]}`,
-      summary: `Demo summary after ${this.n} updates (${req.user.length} chars of input)`,
-      changed: true,
-    }, { usage: { ...emptyUsage(), inputTokens: 10, outputTokens: 5 } });
+    const current = /<current_diagram>\n([\s\S]*?)\n<\/current_diagram>/.exec(req.user)?.[1] ?? '';
+    const done = (current.match(/-->/g) ?? []).length;
+    const base = [
+      ['mobile["Mobile App"]', 'gw["API Gateway"]', 'mobile -->|HTTPS| gw'],
+      ['auth["Auth Service"]', '', 'gw --> auth'],
+      ['accounts["Accounts Service"]', '', 'gw --> accounts'],
+      ['payments["Payments Service"]', '', 'gw --> payments'],
+      ['kafka[("Kafka")]', '', 'payments -->|events| kafka'],
+      ['fraud["Fraud Service"]', '', 'kafka --> fraud'],
+    ] as const;
+    const lines = ['flowchart LR'];
+    const next = done + 1;
+    for (let i = 0; i < Math.min(next, base.length); i++) {
+      lines.push(`  ${base[i]![0]}`);
+      if (base[i]![1]) lines.push(`  ${base[i]![1]}`);
+    }
+    for (let i = 0; i < Math.min(next, base.length); i++) lines.push(`  ${base[i]![2]}`);
+    for (let i = base.length; i < next; i++) lines.push(`  extra${i}["Extra Service ${i - base.length + 1}"]`, `  gw --> extra${i}`);
+    return okResult(
+      {
+        mermaid: lines.join('\n'),
+        changeNote: `Demo update ${next}: added component ${next}`,
+        summary: `Demo summary after ${next} updates`,
+        changed: true,
+      },
+      { usage: { ...emptyUsage(), inputTokens: 10, outputTokens: 5 } },
+    );
   }
 }

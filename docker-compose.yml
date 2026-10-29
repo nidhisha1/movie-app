@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env          # secrets only (ANTHROPIC_API_KEY, ...). Copy .env.example to .env.
+    volumes:
+      # Non-secret config and the editable prompt/conventions are mounted, so they can change without a rebuild.
+      - ./config.yaml:/app/config.yaml:ro
+      - ./prompts:/app/prompts:ro
+      - ./fixtures:/app/fixtures:ro
+    restart: unless-stopped
+    # Phase 2 adds a `whisper` service (profile: mic) for the --file transcription mode.
