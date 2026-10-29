@@ -1,0 +1,4 @@
+- Use C4-style naming: people and external systems are clearly marked as external.
+- Name services with a "Service" suffix and datastores with their technology (e.g. "Orders DB (PostgreSQL)").
+- Put every external integration in a subgraph named "External".
+- Show asynchronous flows with dotted arrows (`-.->`) and synchronous flows with solid arrows.

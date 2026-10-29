@@ -1,0 +1,314 @@
+{
+  "description": "Mobile banking app: gateway, auth, core services, Kafka, fraud, notifications.",
+  "durationMs": 269600,
+  "segments": [
+    {
+      "speaker": "Tom",
+      "text": "Morning everyone, can you all hear me okay?",
+      "startTime": 0,
+      "endTime": 3200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Yes, loud and clear. Did you have a good weekend, Tom?",
+      "startTime": 4400,
+      "endTime": 8800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Pretty quiet, mostly getting the garden ready. Anyway, shall we get started?",
+      "startTime": 10000,
+      "endTime": 14800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Sure. Today I want to sketch the architecture for the new mobile banking app so we can agree before the sprint starts.",
+      "startTime": 16000,
+      "endTime": 24800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "The customer-facing piece is the Mobile App, native on iOS and Android.",
+      "startTime": 26000,
+      "endTime": 30800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Everything the mobile app does goes through a single API Gateway. No direct calls to backend services.",
+      "startTime": 32000,
+      "endTime": 38800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "Agreed. We will use Kong for the gateway, and it terminates TLS and does rate limiting.",
+      "startTime": 40000,
+      "endTime": 46400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "And authentication? I do not want each service validating passwords.",
+      "startTime": 52400,
+      "endTime": 56400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Right, so we have a separate Auth Service. The gateway calls the Auth Service to validate tokens, using OAuth 2 and OpenID Connect.",
+      "startTime": 57600,
+      "endTime": 66800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "Good. Tokens should be short lived, and the Auth Service owns the refresh flow.",
+      "startTime": 68000,
+      "endTime": 73600,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "Behind the gateway we have two core services to start with. An Accounts Service and a Payments Service.",
+      "startTime": 74800,
+      "endTime": 82000,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Accounts Service handles balances, statements and account details.",
+      "startTime": 83200,
+      "endTime": 86400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "It reads from the Core Banking Database. That is the existing Oracle system, and we only read through the Accounts Service, nobody else touches it.",
+      "startTime": 87600,
+      "endTime": 97600,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Sorry, quick question, is the Oracle database something we are changing in this release?",
+      "startTime": 98800,
+      "endTime": 104400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "No, it stays as is. We just wrap it.",
+      "startTime": 110400,
+      "endTime": 114000,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "The Payments Service handles transfers and bill payments. It validates the request and then publishes a payment event.",
+      "startTime": 115200,
+      "endTime": 122400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "We publish to Kafka. A topic called payment events.",
+      "startTime": 123600,
+      "endTime": 127200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "Who consumes those events?",
+      "startTime": 128400,
+      "endTime": 130000,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "First the Fraud Service. It subscribes to the payment events topic and scores every payment asynchronously.",
+      "startTime": 131200,
+      "endTime": 137600,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "Does fraud block the payment?",
+      "startTime": 138800,
+      "endTime": 140800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "For high value transfers the Payments Service waits for the fraud decision event, but it is still over Kafka, not a direct call.",
+      "startTime": 142000,
+      "endTime": 151200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "Second consumer is the Notification Service. It reads the same topic and sends push notifications and emails to the customer.",
+      "startTime": 157200,
+      "endTime": 165200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Do notifications go through the mobile app?",
+      "startTime": 166400,
+      "endTime": 169200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Push notifications go out through Apple and Google push services, so the Notification Service talks to those external providers.",
+      "startTime": 170400,
+      "endTime": 178000,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "Okay. What about edge protection? We have had issues with bots on the login endpoint.",
+      "startTime": 179200,
+      "endTime": 185200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "Good point. We should put a CDN with a web application firewall in front of the API Gateway.",
+      "startTime": 186400,
+      "endTime": 193600,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Yes, so traffic flows from the Mobile App to the CDN and WAF, and then to the API Gateway.",
+      "startTime": 194800,
+      "endTime": 202400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "Great, that covers my concerns. Is the Auth Service backed by anything?",
+      "startTime": 203600,
+      "endTime": 208400,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "Its own user store, a PostgreSQL database, separate from the core banking system.",
+      "startTime": 214400,
+      "endTime": 219600,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Right, and what about monitoring, do we need it on the diagram?",
+      "startTime": 220800,
+      "endTime": 225600,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Let us leave observability out of this picture, it is the same for every service.",
+      "startTime": 226800,
+      "endTime": 232800,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Fine by me. Timelines, can we have the gateway and auth ready by the end of the month?",
+      "startTime": 234000,
+      "endTime": 241200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Marcus",
+      "text": "Auth is easy, we are reusing the identity platform. Gateway should be fine too.",
+      "startTime": 242400,
+      "endTime": 248000,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Perfect. Anything else before we wrap up?",
+      "startTime": 249200,
+      "endTime": 252000,
+      "isFinal": true
+    },
+    {
+      "speaker": "Elena",
+      "text": "Nothing from me. Thanks everyone.",
+      "startTime": 253200,
+      "endTime": 255200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Priya",
+      "text": "Thanks all, I will send the diagram around after the call. Have a good day.",
+      "startTime": 261200,
+      "endTime": 267200,
+      "isFinal": true
+    },
+    {
+      "speaker": "Tom",
+      "text": "Bye everyone.",
+      "startTime": 268400,
+      "endTime": 269600,
+      "isFinal": true
+    }
+  ],
+  "expected": {
+    "mustContainLabels": [
+      "mobile app",
+      "api gateway",
+      "auth",
+      "accounts",
+      "payments",
+      "kafka",
+      "fraud",
+      "notification",
+      "core banking"
+    ],
+    "mustContainEdges": [
+      [
+        "mobile",
+        "gateway"
+      ],
+      [
+        "gateway",
+        "auth"
+      ],
+      [
+        "gateway",
+        "accounts"
+      ],
+      [
+        "gateway",
+        "payments"
+      ],
+      [
+        "payments",
+        "kafka"
+      ],
+      [
+        "kafka",
+        "fraud"
+      ],
+      [
+        "kafka",
+        "notification"
+      ],
+      [
+        "accounts",
+        "core banking"
+      ]
+    ],
+    "mustNotContainEdges": [],
+    "mustNotContainLabels": []
+  }
+}
